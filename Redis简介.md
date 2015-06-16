@@ -97,7 +97,7 @@ config.setTestOnBorrow(Boolean.valueOf(bundle.getString("redis.pool.testOnBorrow
   5. 创建Jedis连接池：
 JedisPool pool = new JedisPool(config, host, port, timeout, password);  
  
- [三]. 使用方式：   
+[三]. 使用方式：   
 
  1. 从连接池获取Jedis对象：
 Jedis jedis = pool.getResource();  
