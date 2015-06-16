@@ -46,13 +46,13 @@ Jedis 2.0.0优点
 Jedis 使用
 
 依赖
-<dependency>
+"<dependency>
     <groupId>redis.clients</groupId>
     <artifactId>jedis</artifactId>
     <version>2.7.2</version>
     <type>jar</type>
     <scope>compile</scope>
-</dependency>
+</dependency>"
 
 使用
 Jedis jedis = new Jedis("localhost");
