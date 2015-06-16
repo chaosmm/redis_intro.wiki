@@ -216,13 +216,13 @@ Jedis 实现客户端分片
 
 https://github.com/spring-projects/spring-data-redis
  1. 定义连接工厂：
-     <bean id = "jedisConnectionFactory" class="org.springframework.data.redis.connection.jedis.JedisConnectionFactory">
+      <bean id = "jedisConnectionFactory" class="org.springframework.data.redis.connection.jedis.JedisConnectionFactory">
     <constructor-arg index="0" ref="jedisPoolConfig"/>
     <property name="hostName" value="${redis.host}"/>
     <property name="port" value="${redis.port}"/>
     <property name="timeout" value="${redis.timeout}"/>
     <property name="password" value="${redis.password}"/>
-    </bean>
+  </bean>
 
  2. 定义redisTemplate：
    <bean id = "redisTemplate" class="org.springframework.data.redis.core.RedisTemplate">
@@ -231,6 +231,7 @@ https://github.com/spring-projects/spring-data-redis
          <bean class="org.springframework.data.redis.serializer.StringRedisSerializer"></bean>
       </property>
    </bean>
+
   @ SDR默认采用JDK的序列化机制：
      使用JdkSerializationRedisSerializer类，进行对象和byte[]之间的相互转换，就像之前已经做得那样。
   @ 通常情况下，我们使用字符串形式的key即可，因此：指定keySerializer为StringRedisSerializer类，如上配置。
