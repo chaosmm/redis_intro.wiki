@@ -223,9 +223,6 @@ https://github.com/spring-projects/spring-data-redis
   @ 通常情况下，我们使用字符串形式的key即可，因此：指定keySerializer为StringRedisSerializer类，如上配置。
 
 3. 使用redisTemplate：作为字段，注入到Service层即可。
-<bean id = "userStorage" class="com.sdr.cache.UserStorage">  
-   <property name="redisTemplate" ref="redisTemplate"/>  
-</bean>  
 
 redisTemplate.opsForValue().set("user.userid." + user.getUserId(), user);  
 
