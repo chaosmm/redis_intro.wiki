@@ -53,7 +53,7 @@ https://github.com/xetorthio/jedis
 
 https://github.com/spring-projects/spring-data-redis
 
-参考资料
+### 参考资料
 http://hello-nick-xu.iteye.com/blog/2075670
 
 http://hello-nick-xu.iteye.com/blog/2077090
