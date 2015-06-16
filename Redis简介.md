@@ -50,6 +50,9 @@ Jedis 2.0.0优点
 https://github.com/xetorthio/jedis
 
 ### spring-data-redis使用
+
+https://github.com/spring-projects/spring-data-redis
+
 参考资料
 http://hello-nick-xu.iteye.com/blog/2075670
 
