@@ -26,7 +26,7 @@ Memcached是在服务器实现实现分片的，而Redis需要借助于Jedis实�
     4. 对队列的支持：
        基于列表(list)实现队列(queue)、堆栈(stack)
 
-       Jedis:
+Jedis:
 　　Jedis是Redis官方推出的一款面向Java的客户端，提供了很多接口供Java语言调用。可以在Redis官网下载，当然还有一些开源爱好者提供的客户端，如Jredis、SRP等等，推荐使用Jedis。
        
 Spring Data Redis
