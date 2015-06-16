@@ -33,12 +33,14 @@ Memcached是在服务器实现实现分片的，而Redis需要借助于Jedis实�
 　　SDR是Spring官方推出，可以算是Spring框架集成Redis操作的一个子框架，封装了Redis的很多命令，可以很方便的使用Spring操作Redis数据库                      
 
 ### 比较
+
 Spring Data Redis
 1.对具体redis客户端做了封装，客户端可在jedis,jredis,rjc等Java客户端中做出选择和切换 
+
 2.用template对调用做了封装，省去了建立连接，释放连接等繁琐代码。 
+
 3.对对象的序列化也可自由选择工具。 
 
- 
 Jedis 2.0.0优点 
 可用到Jedis本身提供的更多的特性，比如sharded，比如Masater/Slaver。 
 
