@@ -47,28 +47,9 @@ Jedis 2.0.0优点
 
 ### Jedis 使用
 
-依赖
-<dependency>
-    <groupId>redis.clients</groupId>
-    <artifactId>jedis</artifactId>
-    <version>2.7.2</version>
-    <type>jar</type>
-    <scope>compile</scope>
-</dependency>
+https://github.com/xetorthio/jedis
 
-使用
-Jedis jedis = new Jedis("localhost");
-jedis.set("foo", "bar");
-String value = jedis.get("foo");
-
-集成
-Set<HostAndPort> jedisClusterNodes = new HashSet<HostAndPort>();
-//Jedis Cluster will attempt to discover cluster nodes automatically
-jedisClusterNodes.add(new HostAndPort("127.0.0.1", 7379));
-JedisCluster jc = new JedisCluster(jedisClusterNodes);
-jc.set("foo", "bar");
-String value = jc.get("foo");
-
+### spring-data-redis使用
 参考资料
 http://hello-nick-xu.iteye.com/blog/2075670
 
@@ -76,4 +57,3 @@ http://hello-nick-xu.iteye.com/blog/2077090
 
 
 http://www.360doc.com/content/14/0425/13/203871_372092436.shtml
-
