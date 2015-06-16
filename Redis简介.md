@@ -107,7 +107,7 @@ jedis.set("province", "shannxi");
 String province = jedis.get("province");  
 jedis.del("province");  
 
-3. 将Jedis对象归还给连接池：
+ 3. 将Jedis对象归还给连接池：
 pool.returnResource(jedis); 
 
 
