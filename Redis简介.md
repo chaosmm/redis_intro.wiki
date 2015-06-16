@@ -215,7 +215,9 @@ Jedis 实现客户端分片
 ### spring-data-redis使用
 
 https://github.com/spring-projects/spring-data-redis
+
  1. 定义连接工厂：
+
       <bean id = "jedisConnectionFactory" class="org.springframework.data.redis.connection.jedis.JedisConnectionFactory">
     <constructor-arg index="0" ref="jedisPoolConfig"/>
     <property name="hostName" value="${redis.host}"/>
@@ -225,6 +227,7 @@ https://github.com/spring-projects/spring-data-redis
   </bean>
 
  2. 定义redisTemplate：
+
    <bean id = "redisTemplate" class="org.springframework.data.redis.core.RedisTemplate">
       <property name="connectionFactory" ref="jedisConnectionFactory"/>
       <property name="keySerializer">
