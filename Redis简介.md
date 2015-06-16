@@ -42,6 +42,31 @@ Spring Data Redis
 Jedis 2.0.0优点 
 可用到Jedis本身提供的更多的特性，比如sharded，比如Masater/Slaver。 
 
+
+Jedis 使用
+
+依赖
+<dependency>
+    <groupId>redis.clients</groupId>
+    <artifactId>jedis</artifactId>
+    <version>2.7.2</version>
+    <type>jar</type>
+    <scope>compile</scope>
+</dependency>
+
+使用
+Jedis jedis = new Jedis("localhost");
+jedis.set("foo", "bar");
+String value = jedis.get("foo");
+
+集成
+Set<HostAndPort> jedisClusterNodes = new HashSet<HostAndPort>();
+//Jedis Cluster will attempt to discover cluster nodes automatically
+jedisClusterNodes.add(new HostAndPort("127.0.0.1", 7379));
+JedisCluster jc = new JedisCluster(jedisClusterNodes);
+jc.set("foo", "bar");
+String value = jc.get("foo");
+
 参考资料
 http://hello-nick-xu.iteye.com/blog/2075670
 
