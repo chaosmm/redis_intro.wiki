@@ -189,10 +189,6 @@ Jedis 实现客户端分片
 
  4. 优缺点：使用Sharding机制，克服了单台服务器的“内存限制”，但是不可避免的降低了数据的存储和访问效率
 
-    <bean id = "shardedJedisPool" class = "redis.clients.jedis.ShardedJedisPool">
-        <constructor-arg index="0" ref="jedisPoolConfig"/>
-        <constructor-arg index="1">
-            <list>
                 <bean class="redis.clients.jedis.JedisShardInfo">
                     <constructor-arg index="0" value="${redis.host}"/>       
                     <constructor-arg index="1" value="${redis.port}" type="int"/>
@@ -205,10 +201,6 @@ Jedis 实现客户端分片
                     <constructor-arg index="2" value="${redis.timeout}" type="int"/>
                     <property name="password" value="${redis.password}"/>
                 </bean>
-            </list>		    
-        </constructor-arg>
-    </bean>
-
 获取
     ShardedJedisPool shardedPool = (ShardedJedisPool)context.getBean("shardedJedisPool");
     ShardedJedis shardedJedis = shardedPool.getResource();
