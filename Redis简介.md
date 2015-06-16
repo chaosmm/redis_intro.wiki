@@ -308,6 +308,7 @@ Jedis 实现客户端分片
     ShardedJedis shardedJedis = shardedPool.getResource();
      ...
     shardedPool.returnResource(shardedJedis); 
+
 访问
     shardedJedis.set("president", "Obama");  
     String president = shardedJedis.get("president");  
