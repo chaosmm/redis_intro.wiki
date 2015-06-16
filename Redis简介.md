@@ -110,6 +110,37 @@ jedis.del("province");
  3. 将Jedis对象归还给连接池：
 pool.returnResource(jedis); 
 
+Jedis 在spring 中
+
+<beans xmlns="http://www.springframework.org/schema/beans"
+      xmlns:context="http://www.springframework.org/schema/context"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-2.5.xsd
+             http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context-2.5.xsd">
+  
+      <!-- 加载redis配置文件 -->
+      <context:property-placeholder location="classpath:redis.properties"/>
+      
+      <!-- redis连接池的配置 -->
+      <bean id="jedisPoolConfig" class="redis.clients.jedis.JedisPoolConfig">
+          <property name="maxActive" value="${redis.pool.maxActive}"/>
+          <property name="maxIdle" value="${redis.pool.maxIdle}"/>
+          <property name="minIdle" value="${redis.pool.minIdle}"/>
+          <property name="maxWait" value="${redis.pool.maxWait}"/>
+          <property name="testOnBorrow" value="${redis.pool.testOnBorrow}"/>
+          <property name="testOnReturn" value="${redis.pool.testOnReturn}"/>
+      </bean>
+      
+      <!-- redis的连接池pool，不是必选项：timeout/password  -->
+      <bean id = "jedisPool" class="redis.clients.jedis.JedisPool">
+          <constructor-arg index="0" ref="jedisPoolConfig"/>
+          <constructor-arg index="1" value="${redis.host}"/>
+          <constructor-arg index="2" value="${redis.port}" type="int"/>
+          <constructor-arg index="3" value="${redis.timeout}" type="int"/>
+          <constructor-arg index="4" value="${redis.password}"/>
+      </bean>
+      
+  </beans>
 
 ### spring-data-redis使用
 
