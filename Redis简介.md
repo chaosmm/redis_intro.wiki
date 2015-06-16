@@ -142,6 +142,24 @@ Jedis 在spring 中
       
   </beans>
 
+从Spring容器中获取JedisPool：
+
+ApplicationContext context = new ClassPathXmlApplicationContext("applicationContext.xml");  
+JedisPool pool = (JedisPool) context.getBean("jedisPool");  
+Jedis jedis = pool.getResource();  
+ ...  
+pool.returnResource(jedis);  
+
+很多时候我们都希望Redis能够对JavaBean进行缓存，这需要借助于JDK提供的序列化技术。
+   1. 要求缓存实体实现了序列化Serializable接口
+   2. 序列化工具类：Jedis对序列化的支持，是提供了字节数组byte[]作为参数；
+  为此编写SerializingUtil工具类负责byte[]和JavaBean之间的相互转换
+
+String key = "user.userid." + actual.getUserId();  
+jedis.set(key.getBytes(), SerializingUtil.serialize(actual));  
+Userinfo expected = (Userinfo) SerializingUtil.deserialize(jedis.get(key.getBytes()));  
+
+
 ### spring-data-redis使用
 
 https://github.com/spring-projects/spring-data-redis
