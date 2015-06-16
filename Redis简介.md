@@ -1,6 +1,6 @@
 Redis 是一种内存型数据存储，也可以写入磁盘中来实现耐久性。
 
-### 和Memcached相比，Redis的优势十分明显。
+和Memcached相比，Redis的优势十分明显。
    
  1. 数据类型：Redis支持更丰富的数据类型，包括字符串(string)、列表(list：可用作队列、堆栈)、集合(set：可以进行集合的运算)、有序集合(sorted set)、哈希表(hash)等，而Memcached仅支持字符串。
  
