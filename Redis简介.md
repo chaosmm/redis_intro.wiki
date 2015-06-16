@@ -216,8 +216,7 @@ Jedis 实现客户端分片
 
 https://github.com/spring-projects/spring-data-redis
 
- 1. 定义连接工厂：
-
+1. 定义连接工厂：
 <bean id = "jedisConnectionFactory" class="org.springframework.data.redis.connection.jedis.JedisConnectionFactory">  
   <constructor-arg index="0" ref="jedisPoolConfig"/>  
   <property name="hostName" value="${redis.host}"/>  
@@ -226,8 +225,7 @@ https://github.com/spring-projects/spring-data-redis
   <property name="password" value="${redis.password}"/>  
 </bean>  
  
- 2. 定义redisTemplate：
-
+2. 定义redisTemplate：提供了对Jedis进行的通用API操作。
 <bean id = "redisTemplate" class="org.springframework.data.redis.core.RedisTemplate">  
    <property name="connectionFactory" ref="jedisConnectionFactory"/>  
    <property name="keySerializer">  
